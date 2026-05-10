@@ -1,0 +1,158 @@
+/* DreamBar — English (default) */
+
+// Right-click menu
+"Copy Statistics"  = "Copy Statistics";
+"Share Statistics" = "Share Statistics";
+"Settings…"        = "Settings…";
+"Quit DreamBar"    = "Quit DreamBar";
+
+// Popover header
+"Live network diagnostics" = "Live network monitor";
+"Edit Sections"            = "Edit Sections";
+"Done"                     = "Done";
+
+// Sections — Wi-Fi
+"Wi-Fi"     = "Wi-Fi";
+"Band"      = "Band";
+"Quality"   = "Quality";
+"Download"  = "Download";
+"Upload"    = "Upload";
+"Total"     = "Total";
+
+// Connection
+"Signal"    = "Signal";
+"Noise"     = "Noise";
+"Link Rate" = "Link Rate";
+
+// Router / Internet / DNS
+"Ping"   = "Ping";
+"Jitter" = "Jitter";
+"Loss"   = "Loss";
+
+// VPN
+"Name"          = "Name";
+"Type"          = "Type";
+"Status"        = "Status";
+"Not Connected" = "Not Connected";
+
+// Public IP
+"IP Address" = "IP Address";
+"Location"   = "Location";
+"ISP"        = "ISP";
+
+// Captive portal
+"Recent Events"     = "Recent Events";
+"No events recorded" = "No events recorded";
+
+// Processor / GPU / Memory / Disk / Battery
+"Usage"         = "Usage";
+"Cores"         = "Cores";
+"Device"        = "Device";
+"Memory"        = "Memory";
+"Used"          = "Used";
+"Free"          = "Free";
+"Level"         = "Level";
+"Charging"      = "Charging";
+"Discharging"   = "Discharging";
+"Time to Full"  = "Time to Full";
+"Time Remaining" = "Time Remaining";
+
+// Thermal
+"CPU Temp" = "CPU Temp";
+"State"    = "State";
+"N/A"      = "N/A";
+"Normal"   = "Normal";
+"Fair"     = "Fair";
+"Serious"  = "Serious";
+"Critical" = "Critical";
+
+// Top processes
+"Waiting for network activity…" = "Waiting for network activity…";
+
+// Settings
+"Version %@ — by S0yora"       = "Version %@ — by S0yora";
+"Update Available"             = "Update Available";
+"Check for Updates"            = "Check for Updates";
+"Behavior"                     = "Behavior";
+"Launch at Login"              = "Launch at Login";
+"Language"                     = "Language";
+"System"                       = "System";
+"Appearance"                   = "Appearance";
+"Display Mode"                 = "Display Mode";
+"Both"                         = "Both";
+"Show Direction Arrows"        = "Show Direction Arrows";
+"Use Colored Dots (● Blue ↑  ● Green ↓)" = "Use Colored Dots (● Blue ↑  ● Green ↓)";
+"Colored Indicators"           = "Colored Indicators";
+"Indicator Style"              = "Indicator Style";
+"Arrows"                       = "Arrows";
+"Dots"                         = "Dots";
+"None"                         = "None";
+"Window Height"                = "Window Height";
+"Format"                       = "Format";
+"Unit Type"                    = "Unit Type";
+"Bytes (MB/s)"                 = "Bytes (MB/s)";
+"Bits (Mbps)"                  = "Bits (Mbps)";
+"Fixed Scale"                  = "Fixed Scale";
+"Automatic"                    = "Automatic";
+"Typography"                   = "Typography";
+"Font Size"                    = "Font Size";
+"Line Spacing"                 = "Line Spacing";
+"Kerning"                      = "Kerning";
+"Icon Spacing"                 = "Icon Spacing";
+"About"                        = "About";
+"DreamBar on GitHub"           = "DreamBar on GitHub";
+"DreamBar Settings"            = "DreamBar Settings";
+
+// Wi-Fi Channels
+"Analyze nearby networks, identify channel congestion, and optimize your Wi-Fi for best performance." = "Analyze nearby networks, identify channel congestion, and optimize your Wi-Fi for best performance.";
+"Scanning nearby networks…" = "Scanning nearby networks…";
+"Band" = "Band";
+"All" = "All";
+"2.4 GHz" = "2.4 GHz";
+"5 GHz" = "5 GHz";
+"Networks" = "Networks";
+"Best 2.4 GHz" = "Best 2.4 GHz";
+"Best 5 GHz" = "Best 5 GHz";
+"Ch %d" = "Ch %d";
+"Last scan: %@" = "Last scan: %@";
+"Tap Scan to analyze nearby Wi-Fi channels." = "Tap Scan to analyze nearby Wi-Fi channels.";
+"Channel %d Networks" = "Channel %d Networks";
+"Scan" = "Scan";
+"Wi-Fi Channels" = "Wi-Fi Channels";
+
+// Captive Portal
+"Clear" = "Clear";
+"Captive Portal" = "Captive Portal";
+
+// DNS Switcher
+"DNS Switcher" = "DNS Switcher";
+"Requires administrator password to apply changes." = "Requires administrator password to apply changes.";
+"Automatic" = "Automatic";
+"Google DNS" = "Google DNS";
+"Cloudflare" = "Cloudflare";
+"Quad9" = "Quad9";
+"OpenDNS" = "OpenDNS";
+"AdGuard" = "AdGuard";
+"Custom" = "Custom";
+"Use system default" = "Use system default";
+"Fast & reliable" = "Fast & reliable";
+"Privacy-focused" = "Privacy-focused";
+"Security-focused" = "Security-focused";
+"Phishing protection" = "Phishing protection";
+"Ad blocking" = "Ad blocking";
+"User defined" = "User defined";
+
+// Section Names
+"Traffic" = "Traffic";
+"VPN" = "VPN";
+"Connection" = "Connection";
+"Router" = "Router";
+"DNS" = "DNS";
+"Internet" = "Internet";
+"Network Events" = "Network Events";
+"Processor" = "Processor";
+"GPU" = "GPU";
+"Disk" = "Disk";
+"Battery" = "Battery";
+"Thermal State" = "Thermal State";
+"Top Processes" = "Top Processes";

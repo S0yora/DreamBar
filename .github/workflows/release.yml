@@ -1,0 +1,116 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version (e.g. 1.5.0, without v)'
+        required: true
+
+jobs:
+  build-and-release:
+    runs-on: macos-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Resolve version
+        id: version
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            VERSION="${{ github.event.inputs.version }}"
+          else
+            VERSION="${GITHUB_REF_NAME#v}"
+          fi
+          echo "VERSION=$VERSION" >> $GITHUB_ENV
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+
+      - name: Stamp Info.plist
+        run: |
+          plutil -replace CFBundleShortVersionString -string "${{ env.VERSION }}" Sources/DreamBar/Info.plist
+          plutil -replace CFBundleVersion           -string "${{ env.VERSION }}" Sources/DreamBar/Info.plist
+
+      - name: Build DMG
+        run: make dmg VERSION=${{ env.VERSION }}
+
+      - name: Build Changelog
+        id: changelog
+        uses: mikepenz/release-changelog-builder-action@v5
+        with:
+          mode: COMMIT
+          configurationJson: |
+            {
+              "template": "#{{CHANGELOG}}\n**Full Changelog**: [`#{{FROM_TAG}}...#{{TO_TAG}}`](https://github.com/S0yora/DreamBar/compare/#{{FROM_TAG}}...#{{TO_TAG}})",
+              "commit_template": "- [`#{{SHORT_MERGE_SHA}}`](https://github.com/S0yora/DreamBar/commit/#{{MERGE_SHA}}) #{{TITLE}}",
+              "categories": [
+                {
+                  "title": "## Features",
+                  "labels": ["feat", "feature"]
+                },
+                {
+                  "title": "## Bug Fixes",
+                  "labels": ["fix", "bug"]
+                },
+                {
+                  "title": "## Improvements",
+                  "labels": ["refactor", "perf", "style"]
+                },
+                {
+                  "title": "## Build & CI",
+                  "labels": ["build", "chore", "ci"]
+                },
+                {
+                  "title": "## Other",
+                  "labels": []
+                }
+              ],
+              "label_extractor": [
+                {
+                  "pattern": "^(feat(ure)?|fix|bug|docs?|refactor|chore|ci|build|style|test|perf)(\\([^)]+\\))?(!)?: .+",
+                  "on_property": "title",
+                  "target": "$1"
+                }
+              ],
+              "custom_placeholders": [
+                {
+                  "name": "SHORT_MERGE_SHA",
+                  "source": "MERGE_SHA",
+                  "transformer": {
+                    "pattern": "^([0-9a-f]{7})[0-9a-f]*$",
+                    "target": "$1"
+                  }
+                }
+              ]
+            }
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Write changelog file
+        env:
+          CHANGELOG: ${{ steps.changelog.outputs.changelog }}
+        run: |
+          printf '%s' "$CHANGELOG" > changelog.md
+          sed -i '' -E 's/\(#([0-9]+)\)/([#\1](https:\/\/github.com\/S0yora\/DreamBar\/pull\/\1))/g' changelog.md
+
+      - name: Create Draft Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "v${{ env.VERSION }}" \
+            --title "DreamBar v${{ env.VERSION }}" \
+            --notes-file changelog.md \
+            --draft \
+            "release/DreamBar-${{ env.VERSION }}.dmg"

@@ -1,0 +1,6 @@
+/* DreamBar — InfoPlist localization (Russian) */
+
+CFBundleDisplayName = "DreamBar";
+NSLocationUsageDescription = "Доступ к геолокации нужен для отображения имени Wi-Fi и уровня сигнала.";
+NSLocationWhenInUseUsageDescription = "Доступ к геолокации нужен для отображения имени Wi-Fi и уровня сигнала.";
+NSLocationAlwaysAndWhenInUseUsageDescription = "Доступ к геолокации нужен для отображения имени Wi-Fi и уровня сигнала.";

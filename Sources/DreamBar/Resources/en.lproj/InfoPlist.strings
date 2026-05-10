@@ -1,0 +1,6 @@
+/* DreamBar — InfoPlist localization (English) */
+
+CFBundleDisplayName = "DreamBar";
+NSLocationUsageDescription = "Location access is required to display Wi-Fi SSID and signal strength.";
+NSLocationWhenInUseUsageDescription = "Location access is required to display Wi-Fi SSID and signal strength.";
+NSLocationAlwaysAndWhenInUseUsageDescription = "Location access is required to display Wi-Fi SSID and signal strength.";

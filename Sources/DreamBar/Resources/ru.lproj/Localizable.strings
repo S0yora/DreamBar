@@ -1,0 +1,158 @@
+/* DreamBar — Русский язык */
+
+// Контекстное меню (правый клик)
+"Copy Statistics"  = "Копировать статистику";
+"Share Statistics" = "Поделиться статистикой";
+"Settings…"        = "Настройки…";
+"Quit DreamBar"    = "Выйти из DreamBar";
+
+// Заголовок всплывающего окна
+"Live network diagnostics" = "Мониторинг сети";
+"Edit Sections"            = "Настроить разделы";
+"Done"                     = "Готово";
+
+// Раздел — Wi-Fi
+"Wi-Fi"     = "Wi-Fi";
+"Band"      = "Частота";
+"Quality"   = "Качество";
+"Download"  = "Получено";
+"Upload"    = "Отправлено";
+"Total"     = "Всего";
+
+// Соединение
+"Signal"    = "Сигнал";
+"Noise"     = "Шум";
+"Link Rate" = "Скорость";
+
+// Маршрутизатор / Интернет / DNS
+"Ping"   = "Пинг";
+"Jitter" = "Jitter";
+"Loss"   = "Потери";
+
+// VPN
+"Name"          = "Название";
+"Type"          = "Тип";
+"Status"        = "Статус";
+"Not Connected" = "Не подключено";
+
+// Публичный IP
+"IP Address" = "IP-адрес";
+"Location"   = "Местоположение";
+"ISP"        = "Провайдер";
+
+// Авторизация в сети (Captive Portal)
+"Recent Events"     = "Последние события";
+"No events recorded" = "Событий нет";
+
+// Процессор / Графика / Память / Диск / Батарея
+"Usage"         = "Загрузка";
+"Cores"         = "Ядра";
+"Device"        = "Устройство";
+"Memory"        = "Память";
+"Used"          = "Занято";
+"Free"          = "Свободно";
+"Level"         = "Уровень";
+"Charging"      = "Заряжается";
+"Discharging"   = "Разряжается";
+"Time to Full"  = "До полного заряда";
+"Time Remaining" = "Осталось";
+
+// Термодатчики
+"CPU Temp" = "Градус ЦП";
+"State"    = "Статус";
+"N/A"      = "—";
+"Normal"   = "Норма";
+"Fair"     = "Нагрев";
+"Serious"  = "Перегрев";
+"Critical" = "Пиздец";
+
+// Активные процессы
+"Waiting for network activity…" = "Ожидание активности…";
+
+// Настройки
+"Version %@ — by S0yora"       = "Версия %@ — автор: S0yora";
+"Update Available"             = "Доступно обновление";
+"Check for Updates"            = "Проверить обновления";
+"Behavior"                     = "Общие";
+"Launch at Login"              = "Запускать при входе";
+"Language"                     = "Язык";
+"System"                       = "Как в системе";
+"Appearance"                   = "Внешний вид";
+"Display Mode"                 = "Режим";
+"Both"                         = "Оба";
+"Show Direction Arrows"        = "Показывать стрелки";
+"Use Colored Dots (● Blue ↑  ● Green ↓)" = "Цветные индикаторы (● Синий ↑  ● Зелёный ↓)";
+"Colored Indicators"           = "Цвет индикатора";
+"Indicator Style"              = "Индикатор";
+"Arrows"                       = "Стрелки";
+"Dots"                         = "Точки";
+"None"                         = "Нет";
+"Window Height"                = "Высота окна";
+"Format"                       = "Формат";
+"Unit Type"                    = "Единицы";
+"Bytes (MB/s)"                 = "Байты (МБ/с)";
+"Bits (Mbps)"                  = "Биты (Мбит/с)";
+"Fixed Scale"                  = "Фиксация";
+"Automatic"                    = "Автоматически";
+"Typography"                   = "Статус-бар";
+"Font Size"                    = "Размер шрифта";
+"Line Spacing"                 = "Интервал между строк";
+"Kerning"                      = "Расстояние букв";
+"Icon Spacing"                 = "Отступы иконок";
+"About"                        = "Подробнее";
+"DreamBar on GitHub"           = "DreamBar на GitHub";
+"DreamBar Settings"            = "Настройки DreamBar";
+// Wi-Fi Channels
+"Analyze nearby networks, identify channel congestion, and optimize your Wi-Fi for best performance." = "Анализ ближайших сетей, выявление загруженности каналов и оптимизация Wi-Fi для лучшей производительности.";
+"Scanning nearby networks…" = "Поиск сетей поблизости…";
+"Band" = "Диапазон";
+"All" = "Все";
+"2.4 GHz" = "2.4 ГГц";
+"5 GHz" = "5 ГГц";
+"Networks" = "Сети";
+"Best 2.4 GHz" = "Лучший 2.4 ГГц";
+"Best 5 GHz" = "Лучший 5 ГГц";
+"Ch %d" = "Канал %d";
+"Last scan: %@" = "Последнее сканирование: %@";
+"Tap Scan to analyze nearby Wi-Fi channels." = "Нажмите Сканировать для анализа каналов Wi-Fi.";
+"Channel %d Networks" = "Сети на канале %d";
+"Scan" = "Сканировать";
+"Wi-Fi Channels" = "Каналы Wi-Fi";
+
+// Captive Portal
+"Clear" = "Чисто";
+"Captive Portal" = "Сеть с авторизацией";
+
+// DNS Switcher
+"DNS Switcher" = "Переключатель DNS";
+"Requires administrator password to apply changes." = "Для применения изменений требуется пароль администратора.";
+"Automatic" = "Автоматически";
+"Google DNS" = "Google DNS";
+"Cloudflare" = "Cloudflare";
+"Quad9" = "Quad9";
+"OpenDNS" = "OpenDNS";
+"AdGuard" = "AdGuard";
+"Custom" = "Пользовательский";
+"Use system default" = "Использовать системные настройки";
+"Fast & reliable" = "Быстрый и надежный";
+"Privacy-focused" = "С фокусом на приватность";
+"Security-focused" = "С фокусом на безопасность";
+"Phishing protection" = "Защита от фишинга";
+"Ad blocking" = "Блокировка рекламы";
+"User defined" = "Определен пользователем";
+
+// Section Names
+"Traffic" = "Трафик";
+"VPN" = "VPN";
+"Connection" = "Соединение";
+"Router" = "Маршрутизатор";
+"DNS" = "DNS";
+"Internet" = "Интернет";
+"Network Events" = "События сети";
+"Processor" = "Процессор";
+"GPU" = "Графика";
+"Disk" = "Диск";
+"Battery" = "Батарея";
+"Thermal State" = "Состояние нагрева";
+"Top Processes" = "Топ процессов";
+"Public IP" = "Публичный IP";
