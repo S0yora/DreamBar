@@ -17,7 +17,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
     
     var displayName: String {
         switch self {
-        case .system: return "System"
+        case .system: return "System".localized
         case .english: return "English"
         case .russian: return "Русский"
         }
@@ -43,7 +43,11 @@ final class LanguageManager: ObservableObject {
     @Published var currentLanguage: AppLanguage = .system {
         didSet {
             storedLanguage = currentLanguage.rawValue
-            UserDefaults.standard.set([currentLanguage == .system ? nil : currentLanguage.rawValue].compactMap { $0 }, forKey: "AppleLanguages")
+            if currentLanguage == .system {
+                UserDefaults.standard.removeObject(forKey: "AppleLanguages")
+            } else {
+                UserDefaults.standard.set([currentLanguage.rawValue], forKey: "AppleLanguages")
+            }
             UserDefaults.standard.synchronize()
         }
     }
@@ -59,14 +63,27 @@ final class LanguageManager: ObservableObject {
         if let lang = AppLanguage(rawValue: storedLanguage) {
             self.currentLanguage = lang
         }
+        
+        // Ensure AppleLanguages is correct on launch, especially migrating from empty arrays
+        if currentLanguage == .system {
+            UserDefaults.standard.removeObject(forKey: "AppleLanguages")
+        } else {
+            UserDefaults.standard.set([currentLanguage.rawValue], forKey: "AppleLanguages")
+        }
     }
     
     func localizedString(_ key: String) -> String {
+        var langCode = currentLanguage.rawValue
         if currentLanguage == .system {
-            return NSLocalizedString(key, bundle: Self.resourceBundle, comment: "")
+            let supported = ["en", "ru"]
+            if let best = Bundle.preferredLocalizations(from: supported, forPreferences: Locale.preferredLanguages).first {
+                langCode = best
+            } else {
+                langCode = "en"
+            }
         }
         
-        guard let path = Self.resourceBundle.path(forResource: currentLanguage.rawValue, ofType: "lproj"),
+        guard let path = Self.resourceBundle.path(forResource: langCode, ofType: "lproj"),
               let bundle = Bundle(path: path) else {
             return NSLocalizedString(key, bundle: Self.resourceBundle, comment: "")
         }
@@ -92,8 +109,16 @@ struct LocalizedViewModifier: ViewModifier {
     @ObservedObject var languageManager = LanguageManager.shared
     
     func body(content: Content) -> some View {
-        content
-            .environment(\.locale, languageManager.currentLanguage == .system ? Locale.current : Locale(identifier: languageManager.currentLanguage.rawValue))
+        let identifier: String
+        if languageManager.currentLanguage == .system {
+            let supported = ["en", "ru"]
+            identifier = Bundle.preferredLocalizations(from: supported, forPreferences: Locale.preferredLanguages).first ?? "en"
+        } else {
+            identifier = languageManager.currentLanguage.rawValue
+        }
+        
+        return content
+            .environment(\.locale, Locale(identifier: identifier))
             .environment(\.appLanguage, languageManager.currentLanguage)
             // A hack to force view update when language changes
             .id(languageManager.currentLanguage.rawValue)
