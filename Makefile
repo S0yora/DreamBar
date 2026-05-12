@@ -13,7 +13,7 @@ all: app
 
 # Step 1: compile
 build:
-	swift build -c release
+	swift build -c release --disable-sandbox
 
 # Step 2: assemble .app bundle
 app: build
@@ -36,6 +36,15 @@ app: build
 	@[ -d "$(BUILD_DIR)/DreamBar_DreamBar.bundle" ] || \
 		(echo "ERROR: DreamBar_DreamBar.bundle not found in $(BUILD_DIR)" && exit 1)
 	@cp -r $(BUILD_DIR)/DreamBar_DreamBar.bundle $(APP_BUNDLE)/Contents/Resources/
+
+	@# Copy InfoPlist.strings to app's root Resources so macOS can find them
+	@for lproj in Sources/DreamBar/Resources/*.lproj; do \
+		lang=$$(basename $$lproj); \
+		mkdir -p $(APP_BUNDLE)/Contents/Resources/$$lang; \
+		if [ -f "$$lproj/InfoPlist.strings" ]; then \
+			cp "$$lproj/InfoPlist.strings" $(APP_BUNDLE)/Contents/Resources/$$lang/; \
+		fi; \
+	done
 
 	@# Ad-hoc code signature (no Apple Developer account required)
 	codesign --force --deep --sign - \

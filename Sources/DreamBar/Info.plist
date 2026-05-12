@@ -2,38 +2,40 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>CFBundleIdentifier</key>
-    <string>com.s0yora.dreambar</string>
-    <key>CFBundleName</key>
-    <string>DreamBar</string>
-    <key>CFBundleDisplayName</key>
-    <string>DreamBar</string>
-    <key>CFBundleExecutable</key>
-    <string>DreamBar</string>
-    <key>CFBundleIconFile</key>
-    <string>AppIcon</string>
-    <key>CFBundlePackageType</key>
-    <string>APPL</string>
-    <key>CFBundleShortVersionString</key>
+	<key>CFBundleAllowMixedLocalizations</key>
+	<true/>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>DreamBar</string>
+	<key>CFBundleExecutable</key>
+	<string>DreamBar</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.s0yora.dreambar</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>ru</string>
+	</array>
+	<key>CFBundleName</key>
+	<string>DreamBar</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
     <string>1.0.0</string>
     <key>CFBundleVersion</key>
     <string>1.0.0</string>
-    <key>CFBundleDevelopmentRegion</key>
-    <string>en</string>
-    <key>CFBundleLocalizations</key>
-    <array>
-        <string>en</string>
-        <string>ru</string>
-    </array>
-    <key>LSMinimumSystemVersion</key>
-    <string>14.0</string>
-    <key>LSUIElement</key>
-    <true/>
-    <key>NSLocationUsageDescription</key>
-    <string>Location access is required to display Wi-Fi SSID and signal strength.</string>
-    <key>NSLocationWhenInUseUsageDescription</key>
-    <string>Location access is required to display Wi-Fi SSID and signal strength.</string>
-    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-    <string>Location access is required to display Wi-Fi SSID and signal strength.</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Location access is required to display Wi-Fi SSID and signal strength.</string>
+	<key>NSLocationUsageDescription</key>
+	<string>Location access is required to display Wi-Fi SSID and signal strength.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Location access is required to display Wi-Fi SSID and signal strength.</string>
 </dict>
 </plist>
